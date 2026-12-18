@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind CSS</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-primary: #1991d8;
+        --font-courier: "Courier New", Courier, monospace;
+      }
+      @layer components {
+        .button-custom {
+          @apply bg-red-500/95 hover:bg-yellow-300/100 active:bg-green-700 text-white hover:text-black active:text-white px-4 rounded-lg pt-1 ms-5 border-blue-600 border lowercase italic md:underline shadow-lg transition duration-500;
+          @apply bg-red-500/95 hover:bg-yellow-300/100 active:bg-green-700 text-white md:underline ms-5 shadow-lg italic lowercase hover:text-black active:text-white;
+        }
+        .button-success {
+          @apply bg-green-700/95 hover:bg-green-800/100 active:bg-green-900 text-white hover:text-black active:text-white;
+        }
+        .button {
+          @apply px-4 rounded-lg pt-1 border-blue-600 border transition duration-500 inline-block;
+        }
+        .button-primary {
+          @apply bg-blue-500 hover:bg-sky-700 active:bg-sky-900 text-white;
+        }
+        .page-link {
+          @apply block bg-white text-primary px-3 py-2 border border-gray-400;
+        }
+      }
+    </style>
+
+    <style>
+      .text-custom {
+        color: #487ce2;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bg-gray-300 text-black font-mono p-4">
+      <h1 class="text-3xl font-bold">Tailwind CSS!</h1>
+    </header>
+    <main>
+      <section class="bg-sky-200">
+        <h2 class="font-courier">Text Work</h2>
+        <p class="text-lg text-red-700">
+          Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+          Reprehenderit, ex!
+        </p>
+        <a
+          href="bootstrap.html"
+          class="bg-red-500/95 hover:bg-yellow-300/100 active:bg-green-700 text-white hover:text-black active:text-white px-4 rounded-lg pt-1 ms-5 border-blue-600 border lowercase italic md:underline shadow-lg transition duration-500"
+        >
+          Bootstrap
+        </a>
+        <a href="bootstrap.html" class="button-custom"> Bootstrap </a>
+        <a href="bootstrap.html" class="button-custom"> Bootstrap </a>
+      </section>
+
+      <section>
+        <h2>Cards Section</h2>
+        <div class="grid grid-cols-3 gap-1">
+          <div class="bg-gray-800 text-gray-200 rounded-lg p-4">Card 1</div>
+          <div class="bg-gray-800 text-primary rounded-lg p-4">Card 1</div>
+          <div class="bg-primary text-gray-200 rounded-lg p-4">Card 1</div>
+          <div class="bg-gray-800 text-gray-200 rounded-lg p-4">Card 1</div>
+          <div class="bg-gray-800 text-gray-200 rounded-lg p-4">Card 1</div>
+          <div class="bg-gray-800 text-gray-200 rounded-lg p-4">Card 1</div>
+
+    <!-- модальное окно  -->
+    <div
+      class="opacity-0 starting:open:opacity-0 open:opacity-100 mx-auto mt-10 bg-white border border-black rounded-xl p-5"
+      id="exampleModal"
+      popover
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">
+              Вы хотите продолжить?
+            </h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            Какой-то текст внутри нашего модального окна
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="button btn-secondary"
+              popovertarget="exampleModal"
+              popoverhide
+            >
+              Нет, я устал
+            </button>
+            <button
+              type="button"
+              class="button button-success"
+              popovertarget="exampleModal"
+              popoverhide
+              aria-label="Close"
+            >
+              Да, конечно
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="container mx-auto px-4">
+      <div class="grid grid-cols-12 gap-4">
+        <div class="col-span-12 md:col-span-3 bg-primary"></div>
+        <div class="col-span-12 md:col-span-9">
+          <section class="bg-sky-200">
+            <h2 class="font-courier">Text Work</h2>
+            <p class="text-lg text-red-700">
+              Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+              Reprehenderit, ex!
+            </p>
+            <a
+              href="bootstrap.html"
+              class="bg-red-500/95 hover:bg-yellow-300/100 active:bg-green-700 text-white hover:text-black active:text-white px-4 rounded-lg pt-1 ms-5 border-blue-600 border lowercase italic md:underline shadow-lg transition duration-500"
+            >
+              Bootstrap
+            </a>
+            <a href="bootstrap.html" class="button button-custom">
+              Bootstrap
+            </a>
+            <a href="bootstrap.html" class="button button-custom">
+              Bootstrap
+            </a>
+          </section>
+
+          <section>
+            <h2>Cards Section</h2>
+            <div class="grid grid-cols-12 gap-1">
+              <div class="bg-gray-800 text-gray-200 rounded-lg p-4 col-span-4">
+                Card 1
+              </div>
+              <div class="bg-gray-800 text-primary rounded-lg p-4 col-span-4">
+                Card 1
+              </div>
+              <div class="bg-primary text-gray-200 rounded-lg p-4 col-span-4">
+                Card 1
+              </div>
+              <div class="bg-gray-800 text-gray-200 rounded-lg p-4 col-span-4">
+                Card 1
+              </div>
+              <div class="bg-gray-800 text-gray-200 rounded-lg p-4 col-span-4">
+                Card 1
+              </div>
+              <div class="bg-gray-800 text-gray-200 rounded-lg p-4 col-span-4">
+                Card 1
+              </div>
+            </div>
+          </section>
+
+          <section class="bg-gray-800 text-gray-200 p-3 rounded-lg my-3 m-0">
+            <h2 class="text-3xl font-bold">Темная секция</h2>
+            <blockquote class="text-xl">
+              <p class="text-center text-custom">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius,
+                odio.
+              </p>
+            </blockquote>
+            <div class="grid grid-cols-12 gap-3">
+              <div class="col-span-12 md:col-span-6 lg:col-span-4">
+                <a
+                  class="button button-success inline-block btn-sm px-5 py-2 d-block d-lg-none"
+                  href="/"
+                  >Вернуться на главную</a
+                >
+                <button
+                  class="button button-success inline-block btn-sm px-5 py-2"
+                  popovertarget="exampleModal"
+                >
+                  Открыть модальное окно
+                </button>
+                <p class="lead">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius,
+                  odio.
+                </p>
+              </div>
+              <div class="col-span-12 md:col-span-6 lg:col-span-7">
+                <p class="text-justify mb-5 mb-sm-0 mb-md-5 mb-lg-0">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod
+                  consectetur officiis architecto saepe tenetur praesentium
+                  adipisci consequatur ullam quos ducimus? Nihil unde aut ipsam
+                  eos accusamus, corrupti exercitationem dolore nulla iure
+                  ducimus aliquam maxime? Adipisci illum, architecto nobis non
+                  esse consequatur eum repellat eaque officiis accusamus nulla
+                  nemo porro voluptatum!
+                </p>
+              </div>
+              <div class="col-span-12 md:col-span-1">.</div>
+            </div>
+
+            <p class="text-center text-info mt-2 hidden">
+              Lorem ipsum dolor sit amet.
+            </p>
+
+            <p class="mb-0 pb-3 md:hidden">
+              Этот текст мы хотим видеть только на мобильных устройствах,
+              поэтому мы используем класс
+              <code class="font-mono text-red-400">md:hidden</code>
+            </p>
+          </section>
+
+          <!-- секция с карточками -->
+          <section>
+            <h2 class="text-3xl font-bold pb-3 pt-5">Карточки</h2>
+            <div class="grid grid-cols-3 gap-5">
+              <div class="col-span-3 md:col-span-1">
+                <div
+                  class="bg-white rounded-lg shadow-lg border border-gray-300"
+                >
+                  <img
+                    src="https://picsum.photos/200"
+                    class="w-full rounded-t-lg"
+                    alt="..."
+                  />
+                  <div class="p-3">
+                    <h5 class="text-xl font-semibold">Card title</h5>
+                    <p class="text-black-700 my-3">
+                      Some quick example text to build on the card title and
+                      make up the bulk of the card’s content.
+                    </p>
+                    <a href="#" class="button button-primary">Go somewhere</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-span-3 md:col-span-1">
+                <div
+                  class="bg-white rounded-lg shadow-lg border border-gray-300"
+                >
+                  <img
+                    src="https://picsum.photos/200"
+                    class="w-full rounded-t-lg"
+                    alt="..."
+                  />
+                  <div class="p-3">
+                    <h5 class="text-xl font-semibold">Card title</h5>
+                    <p class="text-black-700 my-3">
+                      Some quick example text to build on the card title and
+                      make up the bulk of the card’s content.
+                    </p>
+                    <a href="#" class="button button-primary">Go somewhere</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-span-3 md:col-span-1">
+                <div
+                  class="bg-white rounded-lg shadow-lg border border-gray-300"
+                >
+                  <img
+                    src="https://picsum.photos/200"
+                    class="w-full rounded-t-lg"
+                    alt="..."
+                  />
+                  <div class="p-3">
+                    <h5 class="text-xl font-semibold">Card title</h5>
+                    <p class="text-black-700 my-3">
+                      Some quick example text to build on the card title and
+                      make up the bulk of the card’s content.
+                    </p>
+                    <a href="#" class="button button-primary">Go somewhere</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-span-3 md:col-span-1">
+                <div
+                  class="bg-white rounded-lg shadow-lg border border-gray-300"
+                >
+                  <img
+                    src="https://picsum.photos/200"
+                    class="w-full rounded-t-lg"
+                    alt="..."
+                  />
+                  <div class="p-3">
+                    <h5 class="text-xl font-semibold">Card title</h5>
+                    <p class="text-black-700 my-3">
+                      Some quick example text to build on the card title and
+                      make up the bulk of the card’s content.
+                    </p>
+                    <a href="#" class="button button-primary">Go somewhere</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-span-3 md:col-span-1">
+                <div
+                  class="bg-white rounded-lg shadow-lg border border-gray-300"
+                >
+                  <img
+                    src="https://picsum.photos/200"
+                    class="w-full rounded-t-lg"
+                    alt="..."
+                  />
+                  <div class="p-3">
+                    <h5 class="text-xl font-semibold">Card title</h5>
+                    <p class="text-black-700 my-3">
+                      Some quick example text to build on the card title and
+                      make up the bulk of the card’s content.
+                    </p>
+                    <a href="#" class="button button-primary">Go somewhere</a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-span-3 md:col-span-1">
+                <div
+                  class="bg-white rounded-lg shadow-lg border border-gray-300"
+                >
+                  <img
+                    src="https://picsum.photos/200"
+                    class="w-full rounded-t-lg"
+                    alt="..."
+                  />
+                  <div class="p-3">
+                    <h5 class="text-xl font-semibold">Card title</h5>
+                    <p class="text-black-700 my-3">
+                      Some quick example text to build on the card title and
+                      make up the bulk of the card’s content.
+                    </p>
+                    <a href="#" class="button button-primary">Go somewhere</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <nav aria-label="Page navigation example">
+              <ul class="flex my-5">
+                <li>
+                  <a
+                    class="page-link rounded-l-lg"
+                    href="#"
+                    aria-label="Previous"
+                  >
+                    hgjhjk
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="block bg-white text-primary px-3 py-2 border border-gray-400"
+                    href="#"
+                    aria-label="Previous"
+                  >
+                    1
+                  </a>
+                </li>
+                <li>
+                  <a class="page-link" href="#" aria-label="Previous"> 2 </a>
+                </li>
+                <li>
+                  <a class="page-link" href="#" aria-label="Previous"> 3 </a>
+                </li>
+                <li>
+                  <a
+                    class="page-link rounded-r-lg"
+                    href="#"
+                    aria-label="Previous"
+                  >
+                    hgjhg
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </section>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <footer>footer</footer>
+  </body>
+</html>
